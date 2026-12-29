@@ -1,0 +1,509 @@
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------STARTING NEW PROGRAM-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------Creating matrices-------------------------
+
+
+Number of rows and columns ----> 500
+Number of elements ------------> 250000
+Size (Mb) ---------------------> 0
+Size of all three matrix (Mb) -> 2
+Number of warmup passes -------> 11
+Tolerance ---------------------> 0.1
+Tile size ---------------------> 32
+
+-------------------------Computing CPU solution-------------------------
+
+
+
+Tiempo en cálculo CPU (ms) ----> 14.7527
+
+-------------------------Computing naive GPU solution-------------------------
+
+
+
+Tiempo en cálculo GPU (ms) ----> 0.684832
+Speedup -----------------------> 95.3579%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled GPU solution-------------------------
+
+
+
+Tiempo GPU tiled (ms) ---------> 0.613376
+Speedup -----------------------> 95.8423%
+Speedup from naive cuda -------> 10.4341%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 0.105472
+Speedup -----------------------> 99.2851%
+Speedup from naive cuda -------> 84.5989%
+Speedup from tiled cuda -------> 82.8047%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.125952
+Speedup -----------------------> 99.1462%
+Speedup from naive cuda -------> 81.6083%
+Speedup from tiled cuda -------> 79.4658%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+ERROR, SOLUTIONS DONT MATCH AT INDEX 64504
+Real value -> 32004
+Compute value -> 0
+
+-------------------------Computing cuBLAS solution-------------------------
+
+
+
+
+WHOLE OPERATION
+
+Tiempo en cálculo cuBLAS (ms) -> 38.6969
+Speedup -----------------------> -162.304%
+Speedup from naive cuda -------> -5550.56%
+Speedup from tiled cuda -------> -6208.83%
+Speedup from tiled f4 cuda ----> -36589.2%
+
+
+JUST COMPUTE TIME
+
+Tiempo en cálculo cuBLAS (ms) -> 0.090112
+Speedup -----------------------> 99.3892%
+Speedup from naive cuda -------> 86.8417%
+Speedup from tiled cuda -------> 85.3089%
+Speedup from tiled f4 cuda ----> 14.5631%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Deleting resources-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------STARTING NEW PROGRAM-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------Creating matrices-------------------------
+
+
+Number of rows and columns ----> 999
+Number of elements ------------> 998001
+Size (Mb) ---------------------> 3
+Size of all three matrix (Mb) -> 11
+Number of warmup passes -------> 11
+Tolerance ---------------------> 0.1
+Tile size ---------------------> 32
+
+-------------------------Computing CPU solution-------------------------
+
+
+
+Tiempo en cálculo CPU (ms) ----> 163.434
+
+-------------------------Computing naive GPU solution-------------------------
+
+
+
+Tiempo en cálculo GPU (ms) ----> 5.77002
+Speedup -----------------------> 96.4695%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled GPU solution-------------------------
+
+
+
+Tiempo GPU tiled (ms) ---------> 4.97971
+Speedup -----------------------> 96.9531%
+Speedup from naive cuda -------> 13.6967%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+f4 requiere colsB múltiplo de 4
+
+Tiempo GPU tiled_f4 (ms) ------> 0
+Speedup -----------------------> 100%
+Speedup from naive cuda -------> 100%
+Speedup from tiled cuda -------> 100%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+ERROR, SOLUTIONS DONT MATCH AT INDEX 0
+Real value -> 75940
+Compute value -> 0
+
+-------------------------Computing wmma solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.867392
+Speedup -----------------------> 99.4693%
+Speedup from naive cuda -------> 84.9673%
+Speedup from tiled cuda -------> 82.5815%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing cuBLAS solution-------------------------
+
+
+
+
+WHOLE OPERATION
+
+Tiempo en cálculo cuBLAS (ms) -> 43.3193
+Speedup -----------------------> 73.4943%
+Speedup from naive cuda -------> -650.766%
+Speedup from tiled cuda -------> -769.916%
+Speedup from tiled f4 cuda ----> -inf%
+
+
+JUST COMPUTE TIME
+
+Tiempo en cálculo cuBLAS (ms) -> 0.564224
+Speedup -----------------------> 99.6548%
+Speedup from naive cuda -------> 90.2215%
+Speedup from tiled cuda -------> 88.6695%
+Speedup from tiled f4 cuda ----> -inf%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Deleting resources-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------STARTING NEW PROGRAM-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------Creating matrices-------------------------
+
+
+Number of rows and columns ----> 1024
+Number of elements ------------> 1048576
+Size (Mb) ---------------------> 4
+Size of all three matrix (Mb) -> 12
+Number of warmup passes -------> 11
+Tolerance ---------------------> 0.1
+Tile size ---------------------> 32
+
+-------------------------Computing CPU solution-------------------------
+
+
+
+Tiempo en cálculo CPU (ms) ----> 600.375
+
+-------------------------Computing naive GPU solution-------------------------
+
+
+
+Tiempo en cálculo GPU (ms) ----> 6.03136
+Speedup -----------------------> 98.9954%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled GPU solution-------------------------
+
+
+
+Tiempo GPU tiled (ms) ---------> 5.0689
+Speedup -----------------------> 99.1557%
+Speedup from naive cuda -------> 15.9577%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 0.78336
+Speedup -----------------------> 99.8695%
+Speedup from naive cuda -------> 87.0119%
+Speedup from tiled cuda -------> 84.5457%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.850752
+Speedup -----------------------> 99.8583%
+Speedup from naive cuda -------> 85.8945%
+Speedup from tiled cuda -------> 83.2162%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing cuBLAS solution-------------------------
+
+
+
+
+WHOLE OPERATION
+
+Tiempo en cálculo cuBLAS (ms) -> 42.6516
+Speedup -----------------------> 92.8958%
+Speedup from naive cuda -------> -607.165%
+Speedup from tiled cuda -------> -741.439%
+Speedup from tiled f4 cuda ----> -5344.71%
+
+
+JUST COMPUTE TIME
+
+Tiempo en cálculo cuBLAS (ms) -> 0.442208
+Speedup -----------------------> 99.9263%
+Speedup from naive cuda -------> 92.6682%
+Speedup from tiled cuda -------> 91.2761%
+Speedup from tiled f4 cuda ----> 43.5498%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Deleting resources-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------STARTING NEW PROGRAM-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------Creating matrices-------------------------
+
+
+Number of rows and columns ----> 2044
+Number of elements ------------> 4177936
+Size (Mb) ---------------------> 15
+Size of all three matrix (Mb) -> 47
+Number of warmup passes -------> 11
+Tolerance ---------------------> 0.1
+Tile size ---------------------> 32
+
+-------------------------Computing CPU solution-------------------------
+
+
+
+Tiempo en cálculo CPU (ms) ----> 3746.66
+
+-------------------------Computing naive GPU solution-------------------------
+
+
+
+Tiempo en cálculo GPU (ms) ----> 40.2002
+Speedup -----------------------> 98.927%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled GPU solution-------------------------
+
+
+
+Tiempo GPU tiled (ms) ---------> 31.7109
+Speedup -----------------------> 99.1536%
+Speedup from naive cuda -------> 21.1174%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 5.03398
+Speedup -----------------------> 99.8656%
+Speedup from naive cuda -------> 87.4777%
+Speedup from tiled cuda -------> 84.1254%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 5.7047
+Speedup -----------------------> 99.8477%
+Speedup from naive cuda -------> 85.8093%
+Speedup from tiled cuda -------> 82.0103%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing cuBLAS solution-------------------------
+
+
+
+
+WHOLE OPERATION
+
+Tiempo en cálculo cuBLAS (ms) -> 75.391
+Speedup -----------------------> 97.9878%
+Speedup from naive cuda -------> -87.5388%
+Speedup from tiled cuda -------> -137.744%
+Speedup from tiled f4 cuda ----> -1397.64%
+
+
+JUST COMPUTE TIME
+
+Tiempo en cálculo cuBLAS (ms) -> 3.41808
+Speedup -----------------------> 99.9088%
+Speedup from naive cuda -------> 91.4974%
+Speedup from tiled cuda -------> 89.2211%
+Speedup from tiled f4 cuda ----> 32.0999%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Deleting resources-------------------------
+
+
