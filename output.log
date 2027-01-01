@@ -34,14 +34,14 @@ Tile size ---------------------> 32
 
 
 
-Tiempo en cálculo CPU (ms) ----> 14.7527
+Tiempo en cálculo CPU (ms) ----> 15.8051
 
 -------------------------Computing naive GPU solution-------------------------
 
 
 
-Tiempo en cálculo GPU (ms) ----> 0.684832
-Speedup -----------------------> 95.3579%
+Tiempo en cálculo GPU (ms) ----> 0.6848
+Speedup -----------------------> 95.6672%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -53,24 +53,9 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU tiled (ms) ---------> 0.613376
-Speedup -----------------------> 95.8423%
-Speedup from naive cuda -------> 10.4341%
-
--------------------------Checking GPU solution-------------------------
-
-
-
-SOLUTION CHECKED
-
--------------------------Computing tiled f4 GPU solution-------------------------
-
-
-
-Tiempo GPU tiled_f4 (ms) ------> 0.105472
-Speedup -----------------------> 99.2851%
-Speedup from naive cuda -------> 84.5989%
-Speedup from tiled cuda -------> 82.8047%
+Tiempo GPU tiled (ms) ---------> 0.6144
+Speedup -----------------------> 96.1127%
+Speedup from naive cuda -------> 10.2804%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -83,17 +68,48 @@ SOLUTION CHECKED
 
 
 Tiempo GPU wmma (ms) ----------> 0.125952
-Speedup -----------------------> 99.1462%
-Speedup from naive cuda -------> 81.6083%
-Speedup from tiled cuda -------> 79.4658%
+Speedup -----------------------> 99.2031%
+Speedup from naive cuda -------> 81.6075%
+Speedup from tiled cuda -------> 79.5%
 
 -------------------------Checking GPU solution-------------------------
 
 
 
-ERROR, SOLUTIONS DONT MATCH AT INDEX 64504
-Real value -> 32004
-Compute value -> 0
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 0.105472
+Speedup -----------------------> 99.3327%
+Speedup from naive cuda -------> 84.5981%
+Speedup from tiled cuda -------> 82.8333%
+Speedup from wmma ----- -------> 16.2602%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma async solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.124928
+Speedup -----------------------> 99.2096%
+Speedup from naive cuda -------> 81.757%
+Speedup from tiled cuda -------> 79.6667%
+Speedup from wmma -------------> 0.813014%
+Speedup from tiled f4 ---------> -18.4466%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
 
 -------------------------Computing cuBLAS solution-------------------------
 
@@ -102,19 +118,23 @@ Compute value -> 0
 
 WHOLE OPERATION
 
-Tiempo en cálculo cuBLAS (ms) -> 38.6969
-Speedup -----------------------> -162.304%
-Speedup from naive cuda -------> -5550.56%
-Speedup from tiled cuda -------> -6208.83%
-Speedup from tiled f4 cuda ----> -36589.2%
+Tiempo en cálculo cuBLAS (ms) -> 40.4754
+Speedup -----------------------> -156.091%
+Speedup from naive cuda -------> -5810.55%
+Speedup from wmma -------------> -32035.6%
+Speedup from tiled cuda -------> -6487.8%
+Speedup from wmma async -------> -32299%
+Speedup from tiled f4 cuda ----> -38275.5%
 
 
 JUST COMPUTE TIME
 
 Tiempo en cálculo cuBLAS (ms) -> 0.090112
-Speedup -----------------------> 99.3892%
-Speedup from naive cuda -------> 86.8417%
-Speedup from tiled cuda -------> 85.3089%
+Speedup -----------------------> 99.4299%
+Speedup from naive cuda -------> 86.8411%
+Speedup from wmma -------------> 28.4553%
+Speedup from tiled cuda -------> 85.3333%
+Speedup from wmma async -------> 27.8689%
 Speedup from tiled f4 cuda ----> 14.5631%
 
 -------------------------Checking GPU solution-------------------------
@@ -162,14 +182,14 @@ Tile size ---------------------> 32
 
 
 
-Tiempo en cálculo CPU (ms) ----> 163.434
+Tiempo en cálculo CPU (ms) ----> 190.251
 
 -------------------------Computing naive GPU solution-------------------------
 
 
 
-Tiempo en cálculo GPU (ms) ----> 5.77002
-Speedup -----------------------> 96.4695%
+Tiempo en cálculo GPU (ms) ----> 5.76806
+Speedup -----------------------> 96.9682%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -181,9 +201,24 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU tiled (ms) ---------> 4.97971
-Speedup -----------------------> 96.9531%
-Speedup from naive cuda -------> 13.6967%
+Tiempo GPU tiled (ms) ---------> 4.97357
+Speedup -----------------------> 97.3858%
+Speedup from naive cuda -------> 13.7741%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.976896
+Speedup -----------------------> 99.4865%
+Speedup from naive cuda -------> 83.0637%
+Speedup from tiled cuda -------> 80.3582%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -200,6 +235,7 @@ Tiempo GPU tiled_f4 (ms) ------> 0
 Speedup -----------------------> 100%
 Speedup from naive cuda -------> 100%
 Speedup from tiled cuda -------> 100%
+Speedup from wmma ----- -------> 100%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -209,14 +245,16 @@ ERROR, SOLUTIONS DONT MATCH AT INDEX 0
 Real value -> 75940
 Compute value -> 0
 
--------------------------Computing wmma solution-------------------------
+-------------------------Computing wmma async solution-------------------------
 
 
 
-Tiempo GPU wmma (ms) ----------> 0.867392
-Speedup -----------------------> 99.4693%
-Speedup from naive cuda -------> 84.9673%
-Speedup from tiled cuda -------> 82.5815%
+Tiempo GPU wmma (ms) ----------> 0.762624
+Speedup -----------------------> 99.5992%
+Speedup from naive cuda -------> 86.7785%
+Speedup from tiled cuda -------> 84.6665%
+Speedup from wmma -------------> 21.934%
+Speedup from tiled f4 ---------> -inf%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -231,19 +269,23 @@ SOLUTION CHECKED
 
 WHOLE OPERATION
 
-Tiempo en cálculo cuBLAS (ms) -> 43.3193
-Speedup -----------------------> 73.4943%
-Speedup from naive cuda -------> -650.766%
-Speedup from tiled cuda -------> -769.916%
+Tiempo en cálculo cuBLAS (ms) -> 45.9017
+Speedup -----------------------> 75.8731%
+Speedup from naive cuda -------> -695.79%
+Speedup from wmma -------------> -4598.73%
+Speedup from tiled cuda -------> -822.913%
+Speedup from wmma async -------> -5918.92%
 Speedup from tiled f4 cuda ----> -inf%
 
 
 JUST COMPUTE TIME
 
-Tiempo en cálculo cuBLAS (ms) -> 0.564224
-Speedup -----------------------> 99.6548%
-Speedup from naive cuda -------> 90.2215%
-Speedup from tiled cuda -------> 88.6695%
+Tiempo en cálculo cuBLAS (ms) -> 0.5632
+Speedup -----------------------> 99.704%
+Speedup from naive cuda -------> 90.2359%
+Speedup from wmma -------------> 42.348%
+Speedup from tiled cuda -------> 88.6761%
+Speedup from wmma async -------> 26.1497%
 Speedup from tiled f4 cuda ----> -inf%
 
 -------------------------Checking GPU solution-------------------------
@@ -291,14 +333,14 @@ Tile size ---------------------> 32
 
 
 
-Tiempo en cálculo CPU (ms) ----> 600.375
+Tiempo en cálculo CPU (ms) ----> 661.794
 
 -------------------------Computing naive GPU solution-------------------------
 
 
 
-Tiempo en cálculo GPU (ms) ----> 6.03136
-Speedup -----------------------> 98.9954%
+Tiempo en cálculo GPU (ms) ----> 6.03341
+Speedup -----------------------> 99.0883%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -310,24 +352,9 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU tiled (ms) ---------> 5.0689
-Speedup -----------------------> 99.1557%
-Speedup from naive cuda -------> 15.9577%
-
--------------------------Checking GPU solution-------------------------
-
-
-
-SOLUTION CHECKED
-
--------------------------Computing tiled f4 GPU solution-------------------------
-
-
-
-Tiempo GPU tiled_f4 (ms) ------> 0.78336
-Speedup -----------------------> 99.8695%
-Speedup from naive cuda -------> 87.0119%
-Speedup from tiled cuda -------> 84.5457%
+Tiempo GPU tiled (ms) ---------> 5.06787
+Speedup -----------------------> 99.2342%
+Speedup from naive cuda -------> 16.0032%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -339,10 +366,43 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU wmma (ms) ----------> 0.850752
-Speedup -----------------------> 99.8583%
-Speedup from naive cuda -------> 85.8945%
-Speedup from tiled cuda -------> 83.2162%
+Tiempo GPU wmma (ms) ----------> 0.959232
+Speedup -----------------------> 99.8551%
+Speedup from naive cuda -------> 84.1013%
+Speedup from tiled cuda -------> 81.0723%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 0.786432
+Speedup -----------------------> 99.8812%
+Speedup from naive cuda -------> 86.9654%
+Speedup from tiled cuda -------> 84.482%
+Speedup from wmma ----- -------> 18.0144%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma async solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 0.746496
+Speedup -----------------------> 99.8872%
+Speedup from naive cuda -------> 87.6273%
+Speedup from tiled cuda -------> 85.27%
+Speedup from wmma -------------> 22.1777%
+Speedup from tiled f4 ---------> 5.07813%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -357,20 +417,24 @@ SOLUTION CHECKED
 
 WHOLE OPERATION
 
-Tiempo en cálculo cuBLAS (ms) -> 42.6516
-Speedup -----------------------> 92.8958%
-Speedup from naive cuda -------> -607.165%
-Speedup from tiled cuda -------> -741.439%
-Speedup from tiled f4 cuda ----> -5344.71%
+Tiempo en cálculo cuBLAS (ms) -> 47.1685
+Speedup -----------------------> 92.8726%
+Speedup from naive cuda -------> -681.789%
+Speedup from wmma -------------> -4817.32%
+Speedup from tiled cuda -------> -830.736%
+Speedup from wmma async -------> -6218.66%
+Speedup from tiled f4 cuda ----> -5897.79%
 
 
 JUST COMPUTE TIME
 
-Tiempo en cálculo cuBLAS (ms) -> 0.442208
-Speedup -----------------------> 99.9263%
-Speedup from naive cuda -------> 92.6682%
-Speedup from tiled cuda -------> 91.2761%
-Speedup from tiled f4 cuda ----> 43.5498%
+Tiempo en cálculo cuBLAS (ms) -> 0.57344
+Speedup -----------------------> 99.9134%
+Speedup from naive cuda -------> 90.4956%
+Speedup from wmma -------------> 40.2188%
+Speedup from tiled cuda -------> 88.6848%
+Speedup from wmma async -------> 23.1824%
+Speedup from tiled f4 cuda ----> 27.0833%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -417,14 +481,14 @@ Tile size ---------------------> 32
 
 
 
-Tiempo en cálculo CPU (ms) ----> 3746.66
+Tiempo en cálculo CPU (ms) ----> 5336.53
 
 -------------------------Computing naive GPU solution-------------------------
 
 
 
-Tiempo en cálculo GPU (ms) ----> 40.2002
-Speedup -----------------------> 98.927%
+Tiempo en cálculo GPU (ms) ----> 40.2627
+Speedup -----------------------> 99.2455%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -436,24 +500,9 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU tiled (ms) ---------> 31.7109
-Speedup -----------------------> 99.1536%
-Speedup from naive cuda -------> 21.1174%
-
--------------------------Checking GPU solution-------------------------
-
-
-
-SOLUTION CHECKED
-
--------------------------Computing tiled f4 GPU solution-------------------------
-
-
-
-Tiempo GPU tiled_f4 (ms) ------> 5.03398
-Speedup -----------------------> 99.8656%
-Speedup from naive cuda -------> 87.4777%
-Speedup from tiled cuda -------> 84.1254%
+Tiempo GPU tiled (ms) ---------> 31.614
+Speedup -----------------------> 99.4076%
+Speedup from naive cuda -------> 21.4807%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -465,10 +514,43 @@ SOLUTION CHECKED
 
 
 
-Tiempo GPU wmma (ms) ----------> 5.7047
-Speedup -----------------------> 99.8477%
-Speedup from naive cuda -------> 85.8093%
-Speedup from tiled cuda -------> 82.0103%
+Tiempo GPU wmma (ms) ----------> 6.09149
+Speedup -----------------------> 99.8858%
+Speedup from naive cuda -------> 84.8706%
+Speedup from tiled cuda -------> 80.7317%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+
+Tiempo GPU tiled_f4 (ms) ------> 5.20269
+Speedup -----------------------> 99.9025%
+Speedup from naive cuda -------> 87.0781%
+Speedup from tiled cuda -------> 83.5431%
+Speedup from wmma ----- -------> 14.5908%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing wmma async solution-------------------------
+
+
+
+Tiempo GPU wmma (ms) ----------> 4.9089
+Speedup -----------------------> 99.908%
+Speedup from naive cuda -------> 87.8078%
+Speedup from tiled cuda -------> 84.4724%
+Speedup from wmma -------------> 19.4138%
+Speedup from tiled f4 ---------> 5.64693%
 
 -------------------------Checking GPU solution-------------------------
 
@@ -483,20 +565,24 @@ SOLUTION CHECKED
 
 WHOLE OPERATION
 
-Tiempo en cálculo cuBLAS (ms) -> 75.391
-Speedup -----------------------> 97.9878%
-Speedup from naive cuda -------> -87.5388%
-Speedup from tiled cuda -------> -137.744%
-Speedup from tiled f4 cuda ----> -1397.64%
+Tiempo en cálculo cuBLAS (ms) -> 75.7996
+Speedup -----------------------> 98.5796%
+Speedup from naive cuda -------> -88.2627%
+Speedup from wmma -------------> -1144.35%
+Speedup from tiled cuda -------> -139.766%
+Speedup from wmma async -------> -1444.13%
+Speedup from tiled f4 cuda ----> -1356.93%
 
 
 JUST COMPUTE TIME
 
-Tiempo en cálculo cuBLAS (ms) -> 3.41808
-Speedup -----------------------> 99.9088%
-Speedup from naive cuda -------> 91.4974%
-Speedup from tiled cuda -------> 89.2211%
-Speedup from tiled f4 cuda ----> 32.0999%
+Tiempo en cálculo cuBLAS (ms) -> 3.48026
+Speedup -----------------------> 99.9348%
+Speedup from naive cuda -------> 91.3561%
+Speedup from wmma -------------> 42.8669%
+Speedup from tiled cuda -------> 88.9914%
+Speedup from wmma async -------> 29.1031%
+Speedup from tiled f4 cuda ----> 33.1066%
 
 -------------------------Checking GPU solution-------------------------
 

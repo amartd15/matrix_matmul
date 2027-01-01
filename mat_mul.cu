@@ -86,26 +86,7 @@ __host__ int main(){
     title("Checking GPU solution");
     check_matmul(matrix_test, solution_matrix, size);
 
-
-    /*******************************GPU TILED f4*******************************/
-    title("Computing tiled f4 GPU solution");
-    CUDA_CHECK( cudaMemset( reinterpret_cast<void*>(d_matrix_test), 0, N*N*sizeof(element_matrix) ), "Resetting the matrix test to 0" );
-    
-    auto ms_GPU_tiled_f4 = GPU_matmul_tiled_f4(d_matrixA, d_matrixB, d_matrix_test, N, N, N, N); //warmup
-    CUDA_CHECK( cudaMemcpy( reinterpret_cast<void*>(matrix_test), reinterpret_cast<void*>(d_matrix_test), N*N*sizeof(element_matrix), cudaMemcpyDeviceToHost ), "Copying memory of matrix test" );
-    
-    std::cout 
-    <<"\nTiempo GPU tiled_f4 (ms) ------> " << ms_GPU_tiled_f4 
-    <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_GPU_tiled_f4) / ms_CPU << "%" 
-    <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_GPU_tiled_f4) / ms_GPU_naive << "%" 
-    <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_GPU_tiled_f4) / ms_GPU_tiled << "%" 
-    << std::endl;
-
-    title("Checking GPU solution");
-    check_matmul(matrix_test, solution_matrix, size);
-
-
-    /*******************************GPU TILED f4*******************************/
+    /*******************************GPU wmma async*******************************/
     title("Computing wmma solution");
     CUDA_CHECK( cudaMemset( reinterpret_cast<void*>(d_matrix_test), 0, N*N*sizeof(element_matrix) ), "Resetting the matrix test to 0" );
     
@@ -117,6 +98,44 @@ __host__ int main(){
     <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_wmma) / ms_CPU << "%" 
     <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_wmma) / ms_GPU_naive << "%" 
     <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_wmma) / ms_GPU_tiled << "%" 
+    << std::endl;
+
+    title("Checking GPU solution");
+    check_matmul(matrix_test, solution_matrix, size);
+
+    /*******************************GPU f4 tiled*******************************/
+    title("Computing tiled f4 GPU solution");
+    CUDA_CHECK( cudaMemset( reinterpret_cast<void*>(d_matrix_test), 0, N*N*sizeof(element_matrix) ), "Resetting the matrix test to 0" );
+    
+    auto ms_GPU_tiled_f4 = GPU_matmul_tiled_f4(d_matrixA, d_matrixB, d_matrix_test, N, N, N, N); //warmup
+    CUDA_CHECK( cudaMemcpy( reinterpret_cast<void*>(matrix_test), reinterpret_cast<void*>(d_matrix_test), N*N*sizeof(element_matrix), cudaMemcpyDeviceToHost ), "Copying memory of matrix test" );
+    
+    std::cout 
+    <<"\nTiempo GPU tiled_f4 (ms) ------> " << ms_GPU_tiled_f4 
+    <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_GPU_tiled_f4) / ms_CPU << "%" 
+    <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_GPU_tiled_f4) / ms_GPU_naive << "%" 
+    <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_GPU_tiled_f4) / ms_GPU_tiled << "%" 
+    <<"\nSpeedup from wmma ----- -------> " << 100 * (ms_wmma - ms_GPU_tiled_f4) / ms_wmma << "%" 
+    << std::endl;
+
+    title("Checking GPU solution");
+    check_matmul(matrix_test, solution_matrix, size);
+
+
+    /*******************************GPU wmma async*******************************/
+    title("Computing wmma async solution");
+    CUDA_CHECK( cudaMemset( reinterpret_cast<void*>(d_matrix_test), 0, N*N*sizeof(element_matrix) ), "Resetting the matrix test to 0" );
+    
+    auto ms_wmma_async = GPU_wmma_async(d_matrixA, d_matrixB, d_matrix_test, N, N, N, N); //warmup
+    CUDA_CHECK( cudaMemcpy( reinterpret_cast<void*>(matrix_test), reinterpret_cast<void*>(d_matrix_test), N*N*sizeof(element_matrix), cudaMemcpyDeviceToHost ), "Copying memory of matrix test" );
+    
+    std::cout 
+    <<"\nTiempo GPU wmma (ms) ----------> " << ms_wmma_async
+    <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_wmma_async) / ms_CPU << "%" 
+    <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_wmma_async) / ms_GPU_naive << "%" 
+    <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_wmma_async) / ms_GPU_tiled << "%"
+    <<"\nSpeedup from wmma -------------> " << 100 * (ms_wmma - ms_wmma_async) / ms_wmma << "%"
+    <<"\nSpeedup from tiled f4 ---------> " << 100 * (ms_GPU_tiled_f4 - ms_wmma_async) / ms_GPU_tiled_f4 << "%" 
     << std::endl;
 
     title("Checking GPU solution");
@@ -154,7 +173,9 @@ __host__ int main(){
     <<"\nTiempo en cálculo cuBLAS (ms) -> " << ms_cuBLAS 
     <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_cuBLAS ) / ms_CPU << "%" 
     <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_cuBLAS ) / ms_GPU_naive << "%" 
+    <<"\nSpeedup from wmma -------------> " << 100 * (ms_wmma - ms_cuBLAS) / ms_wmma << "%"
     <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_cuBLAS ) / ms_GPU_tiled << "%"
+    <<"\nSpeedup from wmma async -------> " << 100 * (ms_wmma_async - ms_cuBLAS) / ms_wmma_async << "%"
     <<"\nSpeedup from tiled f4 cuda ----> " << 100 * (ms_GPU_tiled_f4 - ms_cuBLAS ) / ms_GPU_tiled_f4 << "%"  
     //<< "\nSpeedup from tiled f4 async cuda -> " << 100 * (ms_GPU_tiled_f4_async - ms_cuBLAS ) / ms_GPU_tiled_f4_async << "%"  
     << std::endl;
@@ -164,8 +185,10 @@ __host__ int main(){
     std::cout 
     <<"\nTiempo en cálculo cuBLAS (ms) -> " << ms_cuBLAS_compute 
     <<"\nSpeedup -----------------------> " << 100 * (ms_CPU - ms_cuBLAS_compute ) / ms_CPU << "%" 
-    <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_cuBLAS_compute ) / ms_GPU_naive << "%" 
+    <<"\nSpeedup from naive cuda -------> " << 100 * (ms_GPU_naive - ms_cuBLAS_compute ) / ms_GPU_naive << "%"
+    <<"\nSpeedup from wmma -------------> " << 100 * (ms_wmma - ms_cuBLAS_compute) / ms_wmma << "%" 
     <<"\nSpeedup from tiled cuda -------> " << 100 * (ms_GPU_tiled - ms_cuBLAS_compute ) / ms_GPU_tiled << "%"
+    <<"\nSpeedup from wmma async -------> " << 100 * (ms_wmma_async - ms_cuBLAS_compute) / ms_wmma_async << "%"
     <<"\nSpeedup from tiled f4 cuda ----> " << 100 * (ms_GPU_tiled_f4 - ms_cuBLAS_compute ) / ms_GPU_tiled_f4 << "%"  
     //<< "\nSpeedup from tiled f4 async cuda -> " << 100 * (ms_GPU_tiled_f4_async - ms_cuBLAS_compute ) / ms_GPU_tiled_f4_async << "%"  
     << std::endl;

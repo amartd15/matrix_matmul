@@ -10,6 +10,7 @@
 #include "tensor_cores_matmul.cu"
 //#include "tiled_f4_async_matmul.cu"
 #include "cuBLAS_matmul.cu"
+#include "tensor_cores_async.cu"
 
 
 /*******************************HELPERS*******************************/

@@ -1,19 +1,10 @@
 #include "helper.h"
 
-using f16   = __half;
-using f32   = float;
-using cui32 = const unsigned int;
-using ui16  = unsigned short;
+extern const ui16 SUBTILE_A_M;
+extern const ui16 SUBTILE_A_K;
+extern const ui16 SUBTILE_B_N;
 
-constexpr ui16 SUBTILE_A_M = 16;
-constexpr ui16 SUBTILE_A_K = 16;
-constexpr ui16 SUBTILE_B_N = 16;
-
-constexpr ui16 PADDING = 8;
-
-using tensor_a      = nvcuda::wmma::fragment<nvcuda::wmma::matrix_a,    SUBTILE_A_M, SUBTILE_B_N, SUBTILE_A_K, f16, nvcuda::wmma::row_major>;
-using tensor_b      = nvcuda::wmma::fragment<nvcuda::wmma::matrix_b,    SUBTILE_A_M, SUBTILE_B_N, SUBTILE_A_K, f16, nvcuda::wmma::row_major>;
-using accumulator   = nvcuda::wmma::fragment<nvcuda::wmma::accumulator, SUBTILE_A_M, SUBTILE_B_N, SUBTILE_A_K, f32                         >;
+extern const ui16 PADDING;
 
 //Must be launched with threadsPerBlock = (32, 4)
 //4 whole coaleced wraps

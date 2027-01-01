@@ -1,0 +1,1925 @@
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------STARTING NEW PROGRAM-------------------------
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+
+
+
+-------------------------Creating matrices-------------------------
+
+
+Number of rows and columns ----> 999
+Number of elements ------------> 998001
+Size (Mb) ---------------------> 3
+Size of all three matrix (Mb) -> 11
+Number of warmup passes -------> 11
+Tolerance ---------------------> 0.1
+Tile size ---------------------> 32
+==PROF== Connected to process 9189 (/home/adrian/cuda/sesion_1_4/mat_mul.exe)
+
+-------------------------Computing CPU solution-------------------------
+
+
+
+Tiempo en cálculo CPU (ms) ----> 157.754
+
+-------------------------Computing naive GPU solution-------------------------
+
+
+==PROF== Profiling "GPU_matmul_kernel" - 0: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 1: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 2: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 3: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 4: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 5: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 6: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 7: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 8: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 9: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel" - 10: 0%....50%....100% - 1 pass
+
+Tiempo en cálculo GPU (ms) ----> 22.4082
+Speedup -----------------------> 85.7955%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled GPU solution-------------------------
+
+
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 11: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 12: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 13: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 14: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 15: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 16: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 17: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 18: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 19: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 20: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_matmul_kernel_tiled" - 21: 0%....50%....100% - 1 pass
+
+Tiempo GPU tiled (ms) ---------> 21.4707
+Speedup -----------------------> 86.3898%
+Speedup from naive cuda -------> 4.18404%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing tiled f4 GPU solution-------------------------
+
+
+f4 requiere colsB múltiplo de 4
+
+Tiempo GPU tiled_f4 (ms) ------> 0
+Speedup -----------------------> 100%
+Speedup from naive cuda -------> 100%
+Speedup from tiled cuda -------> 100%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+ERROR, SOLUTIONS DONT MATCH AT INDEX 0
+Real value -> 75940
+Compute value -> 0
+
+-------------------------Computing wmma solution-------------------------
+
+
+==PROF== Profiling "GPU_wmma_" - 22: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 23: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 24: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 25: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 26: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 27: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 28: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 29: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 30: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 31: 0%....50%....100% - 1 pass
+==PROF== Profiling "GPU_wmma_" - 32: 0%....50%....100% - 1 pass
+
+Tiempo GPU wmma (ms) ----------> 16.5441
+Speedup -----------------------> 89.5127%
+Speedup from naive cuda -------> 26.1695%
+Speedup from tiled cuda -------> 22.9455%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Computing cuBLAS solution-------------------------
+
+
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 33: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 34: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 35: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 36: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 37: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 38: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 39: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 40: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 41: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 42: 0%....50%....100% - 1 pass
+==PROF== Profiling "ampere_sgemm_128x64_nn" - 43: 0%....50%....100% - 1 pass
+
+
+WHOLE OPERATION
+
+Tiempo en cálculo cuBLAS (ms) -> 234.513
+Speedup -----------------------> -48.6574%
+Speedup from naive cuda -------> -946.549%
+Speedup from tiled cuda -------> -992.249%
+Speedup from tiled f4 cuda ----> -inf%
+
+
+JUST COMPUTE TIME
+
+Tiempo en cálculo cuBLAS (ms) -> 14.7869
+Speedup -----------------------> 90.6266%
+Speedup from naive cuda -------> 34.0114%
+Speedup from tiled cuda -------> 31.1298%
+Speedup from tiled f4 cuda ----> -inf%
+
+-------------------------Checking GPU solution-------------------------
+
+
+
+SOLUTION CHECKED
+
+-------------------------Deleting resources-------------------------
+
+
+==PROF== Disconnected from process 9189
+[9189] mat_mul.exe@127.0.0.1
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,03
+    Achieved Active Warps Per SM           warp        31,69
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,05
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,04
+    Achieved Active Warps Per SM           warp        31,70
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,07
+    Achieved Active Warps Per SM           warp        31,71
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel<float>(T1 *, T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              40
+    Shared Memory Configuration Size           Kbyte            8,19
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            8
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,08
+    Achieved Active Warps Per SM           warp        31,72
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,60
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,96
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  void GPU_matmul_kernel_tiled<float>(const T1 *, const T1 *, T1 *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                 1.024
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              39
+    Shared Memory Configuration Size           Kbyte           16,38
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            8,19
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread       1.048.576
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                  64
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            1
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block            1
+    Theoretical Active Warps per SM        warp           32
+    Theoretical Occupancy                     %        66,67
+    Achieved Occupancy                        %        66,59
+    Achieved Active Warps Per SM           warp        31,97
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 33.33%                                                                                    
+          The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required      
+          registers, and the number of warps within each block.                                                         
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,73
+    Achieved Active Warps Per SM           warp        36,83
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,75
+    Achieved Active Warps Per SM           warp        36,84
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,76
+    Achieved Active Warps Per SM           warp        36,85
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,75
+    Achieved Active Warps Per SM           warp        36,84
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,73
+    Achieved Active Warps Per SM           warp        36,83
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,76
+    Achieved Active Warps Per SM           warp        36,85
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,74
+    Achieved Active Warps Per SM           warp        36,83
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,75
+    Achieved Active Warps Per SM           warp        36,84
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,76
+    Achieved Active Warps Per SM           warp        36,85
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,75
+    Achieved Active Warps Per SM           warp        36,84
+    ------------------------------- ----------- ------------
+
+  GPU_wmma_(const float *, const float *, float *, unsigned long, unsigned long, unsigned long, unsigned long) (32, 32, 1)x(32, 4, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                  1.024
+    Registers Per Thread             register/thread              36
+    Shared Memory Configuration Size           Kbyte          102,40
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            9,22
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread         131.072
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                6,40
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           12
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           40
+    Theoretical Occupancy                     %        83,33
+    Achieved Occupancy                        %        76,78
+    Achieved Active Warps Per SM           warp        36,86
+    ------------------------------- ----------- ------------
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,23
+    Achieved Active Warps Per SM           warp        14,99
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,23
+    Achieved Active Warps Per SM           warp        14,99
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,24
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,24
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,25
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,25
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,26
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,24
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,25
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,25
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
+  ampere_sgemm_128x64_nn (8, 16, 2)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   128
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                    256
+    Registers Per Thread             register/thread             122
+    Shared Memory Configuration Size           Kbyte           65,54
+    Driver Shared Memory Per Block       Kbyte/block            1,02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           12,54
+    # SMs                                         SM              16
+    Stack Size                                                 1.024
+    Threads                                   thread          32.768
+    # TPCs                                                         8
+    Enabled TPC IDs                                              all
+    Uses Green Context                                             0
+    Waves Per SM                                                   4
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            4
+    Block Limit Shared Mem                block            4
+    Block Limit Warps                     block           12
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %        33,33
+    Achieved Occupancy                        %        31,24
+    Achieved Active Warps Per SM           warp        15,00
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 66.67%                                                                                    
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 12. This kernel's theoretical occupancy (33.3%) is limited by the number of required      
+          registers, and the required amount of shared memory.                                                          
+
